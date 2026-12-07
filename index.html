@@ -149,7 +149,7 @@ h3{font:600 14px/1.3 Inter,sans-serif;margin:12px 0 4px;color:var(--mute)}
 <div class="grp"><span>Mining activity layers (show or hide)</span><div class="seg prot"><button id="clm" aria-pressed="true"><span class="sw claims"></span><span id="clmlab">Mining claims by township</span></button><button id="ntc" aria-pressed="false"><span class="sw ntdot"></span>Locatable notices by township</button></div></div>
 <div class="grp"><span>Context layers (show or hide)</span><div class="seg prot"><button id="ras" aria-pressed="false"><span class="sw ramp"></span>Ecological intactness (deciles)</button><button id="rtop" aria-pressed="false"><span class="sw top"></span>Top 10% most intact</button></div><div class="sub" id="rankrow" hidden><span>Intactness ranked:</span><div class="seg" id="rank" role="group" aria-label="Intactness ranking"><button data-k="all" aria-pressed="true">Across all 11 states</button><button data-k="st" aria-pressed="false">Within each state</button></div></div></div>
 <div class="grp"><span>Protected areas (show or hide)</span><div class="seg prot" id="prot" role="group" aria-label="Protected areas"></div></div>
-<div class="grp"><span>Filter</span><div class="seg prot"><button id="flt" aria-pressed="false"><span class="sw flt"></span><span id="fltlab">Only townships that overlap visible areas</span></button></div></div>
+<div class="grp"><span>Filter</span><div class="seg prot"><button id="flt" aria-pressed="false"><span class="sw flt"></span><span id="fltlab">Only townships that overlap ecologically important and/or protected areas</span></button></div></div>
 <div class="grp"><span>Basemap (show or hide)</span><div class="seg prot"><button id="bpl" aria-pressed="true"><span class="sw bpl"></span>Places and highways</button><button id="bcw" aria-pressed="false"><span class="sw bcw"></span>Counties and water</button></div></div>
 </div>
 <div class="sub" id="per" hidden><span>2025 dates:</span><div class="seg" id="period" role="group" aria-label="2025 dates"></div></div>
@@ -246,7 +246,7 @@ h3{font:600 14px/1.3 Inter,sans-serif;margin:12px 0 4px;color:var(--mute)}
 </ul>
 <h3>10. Filtering by visible areas</h3>
 <ul>
-<li>The "Only townships (or districts) that overlap visible areas" filter keeps only those that overlap at least one layer that is switched on: any of the four protected-area layers, or "Top 10% most intact" under the ranking currently chosen.</li>
+<li>The "Only townships (or districts) that overlap ecologically important and/or protected areas" filter keeps only those that overlap at least one layer that is switched on: any of the four protected-area layers, or "Top 10% most intact" under the ranking currently chosen.</li>
 <li>A township or district counts if any part of it overlaps or touches one of the areas as drawn on this map. For the top 10% layer, it counts if at least one grid cell (about 270 m) of that layer falls inside it.</li>
 <li>Overlap says nothing about whether any claim lies inside the area itself: a township is 36 square miles, and its claims may sit in a part outside the area.</li>
 <li>The map, the notice dots and the lists beside the map follow the filter. The headline figures and state totals are never filtered.</li>
@@ -485,7 +485,7 @@ function update(){
   document.getElementById("per").hidden=year!=="25";
   document.getElementById("clmlab").textContent=view==="dist"?"Mining claims by district":"Mining claims by township";
   document.getElementById("dnote").hidden=year!=="chg";document.getElementById("snote").hidden=year!=="chg";
-  document.getElementById("fltlab").textContent=view==="dist"?"Only districts that overlap visible areas":"Only townships that overlap visible areas";
+  document.getElementById("fltlab").textContent=view==="dist"?"Only districts that overlap ecologically important and/or protected areas":"Only townships that overlap ecologically important and/or protected areas";
   tw.attr("display",d=>view==="town"&&con&&pass(d)?null:"none").attr("fill",d=>fill(val(d),"town")||"none")
     .attr("pointer-events",d=>view==="town"&&pass(d)&&(raw(d,"26")||raw(d,"25p")||raw(d,key()))?"all":"none");
   dp.attr("fill",d=>view!=="dist"||!con?"none":!pass(d)?"var(--land)":(fill(val(d),"dist")||"var(--land)")).attr("fill-opacity",d=>view==="dist"&&!pass(d)?.35:null).attr("pointer-events",d=>view==="dist"&&pass(d)?"all":"none");
