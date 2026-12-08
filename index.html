@@ -137,6 +137,8 @@ h3{font:600 14px/1.3 Inter,sans-serif;margin:12px 0 4px;color:var(--mute)}
 @media(max-width:600px){.logo img{height:36px}}
 .gsel{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:20px}.gsel>span{font:600 14px Inter,sans-serif}
 .gnote{margin:8px 0 0;max-width:110ch}
+
+.anote{margin:6px 0 0;max-width:110ch}
 </style>
 </head>
 <body>
@@ -145,6 +147,7 @@ h3{font:600 14px/1.3 Inter,sans-serif;margin:12px 0 4px;color:var(--mute)}
 <h1>Mining activity across western states, 2025–2026</h1>
 <p class="lede">Unpatented mining claims and locatable notices (exploration and mining of locatable minerals under notice-level operations), from the Bureau of Land Management's Mineral &amp; Land Records System (MLRS), shown by survey township or by congressional district of the 119th Congress. A township is a unit of the Public Land Survey System (PLSS), the federal grid used to describe land across most of the West: a square of about 6 by 6 miles (36 square miles), made up of 36 one-square-mile sections. 2026 runs January 1 to December 1. Comparisons with 2025 use the same dates. Hover or tap the map for detail. <a href="#methods">How these numbers were made</a>.</p>
 <div class="gsel"><span>Claims shown</span><div class="seg" id="grp" role="group" aria-label="Claims shown"></div></div>
+<p class="lnote anote">*With "Overall snapshot" selected, this is every claim open in BLM's records on December 2, 2026. With 2026, 2025 or Change selected, it is every recently modified claim (i.e., every claim recorded in that year (or years) that has not since closed).</p>
 <p class="lnote gnote" id="gnote" hidden></p>
 <div class="figwrap"><div class="figgrp"><div class="fh">Mining claims</div><div class="figs" id="figs"></div></div><div class="figgrp"><div class="fh">Locatable notices</div><div class="figs" id="nfigs"></div></div></div>
 </div></header>
@@ -309,7 +312,7 @@ const PERIODS=[["25p","Jan 1–Dec 1"],["25","Full year"]];
 const PROT=[["nps","National Park Service units","--p1"],["mon","Monuments and conservation areas (BLM, Forest Service)","--p2"],["wsa","Wilderness study areas","--p3"],["ira","Inventoried roadless areas","--p4"]];
 const OVL=[["nps",1,"National Park Service units"],["mon",2,"monuments and conservation areas"],["wsa",4,"wilderness study areas"],["ira",8,"inventoried roadless areas"]];
 const PNAME={wsa:"Wilderness study area",ira:"Inventoried roadless area (USFS)"};
-const GROUPS=[["all","All open claims"],["f","Filed"]],GLAB={all:"claims",f:"filed claims"};
+const GROUPS=[["all","All open claims*"],["f","Filed"]],GLAB={all:"claims",f:"filed claims"};
 let GRP="all",SS={},DD={},META={},TMAP={},UMODE="year",UN=null,RANK="all",RPXS=null,OV=null,fon=false,BM=null,bpon=true,bcon=false,BL={},PBQ=0,NT={towns:[]},NTI={},gnc,non=false,KZ=1,PD={},pon={nps:false,mon:false,wsa:false,ira:false},pg,ph,ras,rtop,ron=false,topon=false,con=true,RPX=null,RMETA=null,RHEX=[],bras,brtop,bon=false,btopon=false,BPX=null,BPXS=null,BMETA=null;
 const RLAB=["lowest 10%","10–20%","20–30%","30–40%","40–50%","50–60%","60–70%","70–80%","80–90%","highest 10%"];
 const BRK={town:[1,6,21,76,201],dist:[1,51,251,1001,3001]},BRKO={town:[1,11,51,201,601],dist:[1,101,1001,10001,50001]};
